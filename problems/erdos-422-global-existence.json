@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-global-existence",
+ "title": "Erdős Problem #422 (Core 1): Global existence of Hofstadter's Q-sequence",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "open",
+ "field": "math",
+ "level": "legendary",
+ "url": "https://amarant.red/solve/p/erdos-422-global-existence",
+ "pinnedStatement": true
+}

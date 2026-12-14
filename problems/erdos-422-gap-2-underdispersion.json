@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion",
+ "title": "Gap 2 (Priority 1 · Core 2): Direct recursion contradiction against {1, 2}-underdispersion & degree-3 block collapse",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-gap-2-underdispersion",
+ "pinnedStatement": false
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-1b-linfty-stein",
+ "title": "Gap 1b (Core 1): Pointwise L^infinity excursion control & uniform coupled Stein kernel bound",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-gap-1b-linfty-stein",
+ "pinnedStatement": false
+}

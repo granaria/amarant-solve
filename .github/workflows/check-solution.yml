@@ -1,0 +1,51 @@
+# Untrusted stage: checks a solution filed as a pull request. No secrets, read-only token.
+# The checker and the problem list come from main, never from the pull request. The pull request's files are data.
+# A green run is not the acceptance: a maintainer merges what passed, and Amarant then reads the merge and this run from
+# the GitHub API. Amarant accepts only a pull request that adds exactly one file under solutions/, so a pull request that
+# changes this workflow or the tools can never be accepted through it.
+name: check-solution
+run-name: "check-solution #${{ github.event.pull_request.number }}"
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+    paths: ["solutions/**"]
+permissions:
+  contents: read
+concurrency:
+  group: check-solution-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  # The name of this job is the name of the check Amarant looks for.
+  check-solution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: pr, persist-credentials: false, fetch-depth: 2, sparse-checkout: solutions }
+      - name: Lean toolchain
+        run: |
+          set -euo pipefail
+          curl -sSfL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      # Read-only: the cache is filled on main by warm-cache.yml. A pull request never writes it.
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            lean/.lake
+            lean/lake-manifest.json
+          key: mathlib-${{ hashFiles('lean/lakefile.toml', 'lean-toolchain') }}
+      - name: Check
+        env:
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          set -uo pipefail
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.txt"
+          # Nothing printed from the pull request can act as a workflow command.
+          echo "::stop-commands::$(openssl rand -hex 16)"
+          python3 -I tools/check_solution.py --base . --pr pr --body-file "$RUNNER_TEMP/body.txt" --sandbox docker --out verdict.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: verdict, path: verdict.json, if-no-files-found: ignore, retention-days: 30 }

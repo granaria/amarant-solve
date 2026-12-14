@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-1a-decoherence",
+ "title": "Gap 1a (Priority 2 · Core 1): Deterministic non-adjacent edge decoherence |delta_num(g)| <= 1/5, |delta_den(g)| <= 1/4",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-gap-1a-decoherence",
+ "pinnedStatement": false
+}

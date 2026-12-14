@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-missed-integers",
+ "title": "Erdős Problem #422 (Core 2): Infinitely many missed positive integers in Q(N)",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "open",
+ "field": "math",
+ "level": "legendary",
+ "url": "https://amarant.red/solve/p/erdos-422-missed-integers",
+ "pinnedStatement": false
+}

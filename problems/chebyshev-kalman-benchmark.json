@@ -1,0 +1,11 @@
+{
+ "slug": "chebyshev-kalman-benchmark",
+ "title": "Reproducible numerical benchmark: Chebyshev minimax gain vs. steady-state Riccati Kalman gain",
+ "contract": "reproducible_computation",
+ "status": "archived",
+ "kind": "known",
+ "field": "cs",
+ "level": "warmup",
+ "url": "https://amarant.red/solve/p/chebyshev-kalman-benchmark",
+ "pinnedStatement": false
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "chebyshev-kalman-gain-optimality",
+ "title": "Nonlinear Chebyshev approximation for constant-gain Kalman predictors: Lean 4 formalisation & global optimality",
+ "contract": "lean4_proof",
+ "status": "archived",
+ "kind": "open",
+ "field": "math",
+ "level": "solid",
+ "url": "https://amarant.red/solve/p/chebyshev-kalman-gain-optimality",
+ "pinnedStatement": false
+}

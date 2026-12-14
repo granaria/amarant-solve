@@ -1,0 +1,7 @@
+.lake/
+lean/.lake/
+lean/lake-manifest.json
+__pycache__/
+verdict.json
+*.olean
+.DS_Store

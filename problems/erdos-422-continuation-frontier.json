@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-continuation-frontier",
+ "title": "Erdős #422 · Certified continuation of Hofstadter's Q-sequence beyond 31,392,000,001",
+ "contract": "certified_computation",
+ "status": "open",
+ "kind": "open",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-continuation-frontier",
+ "pinnedStatement": false
+}

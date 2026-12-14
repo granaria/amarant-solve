@@ -1,0 +1,11 @@
+{
+ "slug": "warmup-hofstadter-q-prefix-32",
+ "title": "Warmup (Erdős #422): Lean 4 verification of Hofstadter's Q(1..32) and Q(n) >= 6 for 9 <= n <= 32",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "warmup",
+ "field": "math",
+ "level": "warmup",
+ "url": "https://amarant.red/solve/p/warmup-hofstadter-q-prefix-32",
+ "pinnedStatement": true
+}

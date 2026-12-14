@@ -1,0 +1,10 @@
+# The Lake project the checker uses when a proof or a pinned statement imports Mathlib. It builds nothing of its own:
+# it only pins Mathlib, so that `lake exe cache get` fetches the compiled library and `lake env` knows where it is.
+name = "amarantcheck"
+version = "0.1.0"
+defaultTargets = []
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
