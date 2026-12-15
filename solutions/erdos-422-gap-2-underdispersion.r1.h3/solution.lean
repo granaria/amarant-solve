@@ -305,8 +305,8 @@ private lemma exact_dual_boundary_tail
         ∑ k ∈ Finset.Icc (N0 - 1) (N - 1), (Q k : ℤ) :=
       Finset.sum_bij (fun n _ => n - 1)
         (fun n hn => by simp only [Finset.mem_Icc] at hn ⊢; omega)
-        (fun _ h1 _ h2 h => by dsimp only at h; simp only [Finset.mem_Icc] at h1 h2; omega)
-        (fun k hk => ⟨k + 1, Finset.mem_Icc.mpr (by simp only [Finset.mem_Icc] at hk; omega), by dsimp only; omega⟩)
+        (fun _ h1 _ h2 h => by (try dsimp only at h); simp only [Finset.mem_Icc] at h1 h2; omega)
+        (fun k hk => ⟨k + 1, Finset.mem_Icc.mpr (by simp only [Finset.mem_Icc] at hk; omega), by (try dsimp only); omega⟩)
         (fun _ _ => rfl)
     have h1 : Finset.Icc (N0 - 1) (N - 1) = insert (N0 - 1) (Finset.Icc N0 (N - 1)) := by
       ext x; simp only [Finset.mem_Icc, Finset.mem_insert]; omega
@@ -326,8 +326,8 @@ private lemma exact_dual_boundary_tail
         ∑ k ∈ Finset.Icc (N0 - 2) (N - 2), (Q k : ℤ) :=
       Finset.sum_bij (fun n _ => n - 2)
         (fun n hn => by simp only [Finset.mem_Icc] at hn ⊢; omega)
-        (fun _ h1 _ h2 h => by dsimp only at h; simp only [Finset.mem_Icc] at h1 h2; omega)
-        (fun k hk => ⟨k + 2, Finset.mem_Icc.mpr (by simp only [Finset.mem_Icc] at hk; omega), by dsimp only; omega⟩)
+        (fun _ h1 _ h2 h => by (try dsimp only at h); simp only [Finset.mem_Icc] at h1 h2; omega)
+        (fun k hk => ⟨k + 2, Finset.mem_Icc.mpr (by simp only [Finset.mem_Icc] at hk; omega), by (try dsimp only); omega⟩)
         (fun _ _ => rfl)
     by_cases hNeq : N = N0
     · rw [hNeq] at hbij hQ0 ⊢
@@ -652,9 +652,9 @@ theorem satz4_linear_lower_bound_destroys_module95_satz11_barrier
           ∑ n ∈ Finset.Icc (N0 + 1) N, (Rshift Q (n - Q (n - 2)) : ℤ) := by
         refine Finset.sum_bij (fun n _ => n + 1) ?_ ?_ ?_ ?_
         · intro n hn; simp only [Finset.mem_Icc] at hn ⊢; omega
-        · intro a _ b _ h; dsimp only at h; omega
+        · intro a _ b _ h; (try dsimp only at h); omega
         · intro m hm; exact ⟨m - 1, Finset.mem_Icc.mpr (by simp only [Finset.mem_Icc] at hm; omega),
-            by dsimp only; simp only [Finset.mem_Icc] at hm; omega⟩
+            by (try dsimp only); simp only [Finset.mem_Icc] at hm; omega⟩
         · intro n hn
           have hn' := Finset.mem_Icc.mp hn
           have hq1 : Q (n - 1) ≤ n := by
@@ -707,8 +707,8 @@ theorem satz4_linear_lower_bound_destroys_module95_satz11_barrier
           ∑ k ∈ Finset.Icc (N0 - 1) (N - 2), (Q k : ℝ) :=
         Finset.sum_bij (fun n _ => n - 1)
           (fun n hn => by simp only [Finset.mem_Icc] at hn ⊢; omega)
-          (fun _ h1 _ h2 h => by dsimp only at h; simp only [Finset.mem_Icc] at h1 h2; omega)
-          (fun k hk => ⟨k + 1, Finset.mem_Icc.mpr (by simp only [Finset.mem_Icc] at hk; omega), by dsimp only; omega⟩)
+          (fun _ h1 _ h2 h => by (try dsimp only at h); simp only [Finset.mem_Icc] at h1 h2; omega)
+          (fun k hk => ⟨k + 1, Finset.mem_Icc.mpr (by simp only [Finset.mem_Icc] at hk; omega), by (try dsimp only); omega⟩)
           (fun _ _ => rfl)
       rw [hbij]
       have hnat : ∑ k ∈ Finset.Icc (N0 - 1) (N - 2), Q k ≤ sumF Q N := by
@@ -1023,7 +1023,8 @@ theorem satz5_exact_dual_packing_conservation_and_anti_simultaneous_underdispers
       unfold multQ
       have hfib : (Finset.Icc 1 (2 * K)).filter (fun k => Rshift Q k = 1) = {1} := by
         ext k
-        simp only [Finset.mem_filter, Finset.mem_Icc, Finset.mem_singleton, Rshift]
+        rw [Finset.mem_filter, Finset.mem_Icc, Finset.mem_singleton]
+        unfold Rshift
         constructor
         · rintro ⟨⟨hk1, _⟩, hRk⟩
           by_contra hne
@@ -1044,7 +1045,7 @@ theorem satz5_exact_dual_packing_conservation_and_anti_simultaneous_underdispers
           have h2 : (0 : ℤ) ≤ (K : ℤ) - (j : ℤ) := by omega
           exact mul_nonneg h1 h2)
         h1mem
-      dsimp only at hterm
+      try dsimp only at hterm
       rw [hR1_eq] at hterm; norm_num at hterm; linarith
     have hdefQ_ge : (2 - (cQ v : ℤ)) * ((K : ℤ) - (v : ℤ)) ≤ packDeficit Q K := by
       unfold packDeficit
@@ -1058,7 +1059,7 @@ theorem satz5_exact_dual_packing_conservation_and_anti_simultaneous_underdispers
           have h2 : (0 : ℤ) ≤ (K : ℤ) - (x : ℤ) := by omega
           exact mul_nonneg h1 h2)
         hvmem
-      dsimp only at hterm
+      try dsimp only at hterm
       have h1 : multQ Q (2 * K) v ≤ cQ v := hQle _ v
       have h2 : (0 : ℤ) ≤ (K : ℤ) - (v : ℤ) := by omega
       nlinarith
