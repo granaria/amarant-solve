@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h1",
+ "title": "Step 1 (Gap 2 · Subgoal #1): Exact finite-block {1, 2}-underdispersion laws, self-collision injectivity, and parity ceiling for R3_34_scaled",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-gap-2-underdispersion.r1.h1",
+ "pinnedStatement": false
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h4",
+ "title": "Step 4 (Gap 2 · Open Multi-Generation Core): 2-generation feedback from linear dual-address overdispersion and global c_Q = 2 exclusion to degree-3 block collapse",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-gap-2-underdispersion.r1.h4",
+ "pinnedStatement": false
+}

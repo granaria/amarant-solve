@@ -1,0 +1,11 @@
+{
+ "slug": "six-body-five-equal-masses-finiteness",
+ "title": "Can six bodies with five equal masses rotate rigidly in infinitely many shapes?",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "open",
+ "field": "physics",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/six-body-five-equal-masses-finiteness",
+ "pinnedStatement": false
+}

@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h3",
+ "title": "Step 3 (Gap 2 · Global Obstructions): Destruction of Module 95 Satz 11 mu = 3/2 barrier under Q(n) >= alpha*n, exact dual packing conservation law, and Gap 2 integer master bridge",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-gap-2-underdispersion.r1.h3",
+ "pinnedStatement": false
+}

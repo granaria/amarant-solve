@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h2",
+ "title": "Step 2 (Gap 2 · Subgoal #2): Sharp 1-generation refutation at sub-2 occupancy mu = 7/4 (Q_sub2_74)",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://amarant.red/solve/p/erdos-422-gap-2-underdispersion.r1.h2",
+ "pinnedStatement": false
+}

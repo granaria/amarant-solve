@@ -1,0 +1,11 @@
+{
+ "slug": "six-body-five-equal-masses-exact-count-mu-quarter",
+ "title": "Exact certified count of planar central configurations for six bodies with five equal masses at μ = 1/4",
+ "contract": "certified_computation",
+ "status": "open",
+ "kind": "open",
+ "field": "math",
+ "level": "solid",
+ "url": "https://amarant.red/solve/p/six-body-five-equal-masses-exact-count-mu-quarter",
+ "pinnedStatement": false
+}
