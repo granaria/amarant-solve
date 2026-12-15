@@ -1,2 +1,1 @@
-Accepted solutions, one file each: `solutions/<problem>/<submission id>.<lean|py|md>`.
-The signed verdict of each is at `https://amarant.red/solve/submissions/<submission id>/receipt.json`.
+Add one file per pull request. Use `solutions/<problem>/solution.<lean|py|md>` for GitHub credit or replace `solution` with your private draft ID for a wallet-linked submission. See [CONTRIBUTING.md](../CONTRIBUTING.md).

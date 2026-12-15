@@ -39,6 +39,7 @@ jobs:
           key: mathlib-${{ hashFiles('lean/lakefile.toml', 'lean-toolchain') }}
       - name: Check
         env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
           BODY: ${{ github.event.pull_request.body }}
         run: |
           set -uo pipefail

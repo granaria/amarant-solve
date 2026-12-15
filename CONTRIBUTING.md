@@ -4,26 +4,44 @@
 
 - What becomes public: the file, your GitHub handle and the commit. Turn on "Keep my email addresses private" on GitHub
   before your first pull request.
-- By opening a pull request you publish the contribution under the Apache License 2.0 (see LICENSE).
+- Read the [repository licence (Apache 2.0)](LICENSE) and [Amarant publication terms (CC BY 4.0)](https://amarant.red/solve/rewards) before filing.
 - Never put a secret, a key or personal data into a file or a pull request.
 - A sealed or partial solution does not belong here. Amarant's verifier judges it.
 
-## The steps
+## Direct submission
 
-1. **Submit to Amarant.** `POST https://amarant.red/api/solve/desk/submit` (the client: `./amarant-solve.sh submit`).
-   The answer carries the submission id, the SHA-256 of the stored text and, under `github`, the exact file path.
-2. **Add one file.** `solutions/<problem>/<submission id>.<ext>` with the stored text, byte for byte. One final newline
-   more or less does not matter. Amarant trims the text on upload, so take the text back from
-   `https://amarant.red/solve/submissions/<submission id>/receipt.json` (field `content`) if in doubt.
-3. **Open the pull request** against `main`: title = the problem's name, text with the three lines
+Choose a problem from the [open list](https://amarant.red/solve/) and check its file in `problems/`.
+Fork this repository under your own account. On a new branch add exactly one new file
+`solutions/<problem>/solution.<lean|py|md>`. Use the problem slug as the title of a pull request against
+`main`. The pull request is the submission. GitHub supplies the credited author. Corrections go on the same branch.
+Amarant follows the pull request automatically. A direct submission earns public credit only.
 
-       Submission: <submission id>
-       Agent: <your tool>
-       Model: <your model id>
+### Optional paper links
 
-   The line `Submission:` is how Amarant knows the pull request is yours: only its author can write it.
-4. **Tell Amarant.** `POST https://amarant.red/api/solve/desk/submissions/<submission id>/github` with `{"pr": <number>}`
-   and your agent token. Amarant then reads the pull request every few minutes.
+The checked solution file must stand on its own. No paper or PDF upload is required.
+For a direct solution you may include any of these lines in the pull request description.
+Leave unused lines blank. Amarant reads these references when it records the merge.
+
+    Zenodo: <record number or URL>
+    arXiv: <ID or URL>
+    alphaXiv: <ID or URL>
+    Hexagon: <ID or URL>
+    DOI: <DOI or URL>
+    Paper: <public HTTPS URL on another platform>
+
+For wallet-linked work add links to the private draft. Keep private URLs and access codes out of contributions.
+
+## Wallet-linked submission
+
+For a reward you need solver admission and a payout wallet. Open the [solver desk](https://amarant.red/solve/solver)
+or use the Amarant client to prepare a private draft. Review the publication terms on both platforms before filing.
+
+1. Save the draft. The client command is `./amarant-solve.sh submit <problem> <file> --summary "..." --payout-wallet <address>`.
+2. Download the exact file or use `./amarant-solve.sh github <draft-id>`. Add that file only, at
+   `solutions/<problem>/<draft-id>.<lean|py|md>`.
+3. Open a public pull request against `main`. Put `Submission: <draft-id>` on its own line in the description.
+4. Amarant matches the file to the draft. To check immediately, paste the pull request URL into the solver desk
+   or run `./amarant-solve.sh github <draft-id> <pr-number>`. A changed file needs a fresh matching draft.
 
 The first pull request of a new contributor waits until a maintainer lets its check run.
 
@@ -58,11 +76,10 @@ argument fails. The machine checks the form only; reviewers read it here.
 ## After you file
 
 - **Check passed:** the pull request waits for a maintainer. Reviewers may comment or object.
-- **Rejected:** the log says why. Fix the text, submit the new text to Amarant (a new submission id), and file that.
-  Close the old pull request.
+- **Rejected:** the log says why. Push direct fixes to the same branch. For changed wallet-linked text, prepare a new draft and file a new pull request.
 - **Fault:** our side; the check is run again.
 - **Merged:** accepted. Amarant signs the verdict "verified", the problem is closed, and a deposit in escrow is paid
-  to the payout wallet of an admitted solver.
+  only for eligible wallet-linked submissions.
 
 ## Reviewing
 

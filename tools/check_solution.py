@@ -5,8 +5,8 @@ This script always comes from main, never from the pull request. Everything it r
 names are matched against a strict pattern before they are used, a Lean file is linted before anything compiles, and a
 program runs only inside a container without network.
 
-A solution is one new file, solutions/<problem>/<submission id>.<ext>. The submission id is the one Amarant returned when
-the text was submitted there, and the file must be that text byte for byte (one final newline aside). What the check does
+A direct solution is one new file, solutions/<problem>/solution.<ext>. Wallet-linked submissions use a private draft
+ID instead of "solution" and must match its fingerprint (one final newline aside). What the check does
 depends on the verification contract of the problem:
 
   lean4_proof                the Lean 4 kernel compiles the proof, its axioms are audited, and where problems/<problem>.lean
@@ -31,7 +31,7 @@ import tempfile
 import urllib.request
 
 EXT = {"lean4_proof": "lean", "certified_computation": "py", "reproducible_computation": "py", "reviewed_argument": "md", "paper_preprint": "md"}
-PATH_RE = re.compile(r"^solutions/([a-z0-9][a-z0-9._-]{1,79})/([0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\.(lean|py|md)$")
+PATH_RE = re.compile(r"^solutions/([a-z0-9][a-z0-9._-]{1,79})/(solution|[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12})\.(lean|py|md)$")
 ALLOWED_AXIOMS = ["propext", "Classical.choice", "Quot.sound"]
 MAX_BYTES = 800_000
 LEAN_TIMEOUT = 30 * 60
@@ -98,7 +98,7 @@ def validate_change(diff_lines):
     status, path = parts
     match = PATH_RE.match(path)
     if not match:
-        raise Rejected("the file must be solutions/<problem>/<submission id>.<lean|py|md>, with the problem's name and the submission id exactly as Amarant gave them")
+        raise Rejected("the file must be solutions/<problem>/solution.<lean|py|md> or use the ID of an Amarant draft in place of solution")
     if status != "A":
         raise Rejected("the file must be new; a solution that is already here is not changed, a better one is a new submission")
     return path, match.group(1), match.group(2), match.group(3)
@@ -125,7 +125,7 @@ def fetch_receipt(site, submission):
                 return json.loads(response.read(2_000_000).decode("utf-8"))
         except urllib.error.HTTPError as error:
             if error.code == 404:
-                raise Rejected(f"Amarant has no submission {submission}; submit the text there first, then file it here")
+                raise Rejected(f"Amarant has no submission {submission}; prepare a draft or use the direct filename solution")
             last = error
         except Exception as error:  # network trouble is our side, not the solver's
             last = error
@@ -316,7 +316,7 @@ def check_text(data):
     return {"pinned": False, "note": "Form only: the file is the submitted text. No machine judges an argument or a paper. Reviewers read it in this pull request; a maintainer merges it if it solves the problem."}
 
 
-def check(base, pr_dir, diff_lines, body, site, sandbox, receipt=None):
+def check(base, pr_dir, diff_lines, body, site, sandbox, receipt=None, title=None):
     path, slug, submission, ext = validate_change(diff_lines)
     problem = load_problem(base, slug)
     if EXT[problem["contract"]] != ext:
@@ -330,7 +330,13 @@ def check(base, pr_dir, diff_lines, body, site, sandbox, receipt=None):
         data = handle.read(MAX_BYTES + 1)
     if len(data) > MAX_BYTES:
         raise Rejected("the file is larger than 800 kB")
-    check_receipt(receipt if receipt is not None else fetch_receipt(site, submission), data, slug, body)
+    if submission == "solution":
+        if title is not None and title.strip() != slug:
+            raise Rejected(f"set the pull request title to {slug}")
+        if re.search(r"^\s*Submission:", body or "", re.I | re.M):
+            raise Rejected("a wallet-linked submission must use its draft ID as the filename")
+    else:
+        check_receipt(receipt if receipt is not None else fetch_receipt(site, submission), data, slug, body)
     work = tempfile.mkdtemp(prefix="amarant-check-")
     try:
         if ext == "lean":
@@ -357,7 +363,7 @@ def main():
     body = open(args.body_file, encoding="utf-8", errors="replace").read() if args.body_file else None
     try:
         diff = subprocess.run(["git", "-C", args.pr, "diff", "--name-status", "--no-renames", "HEAD^1", "HEAD"], stdout=subprocess.PIPE, check=True).stdout.decode("utf-8", "replace").splitlines()
-        verdict = check(args.base, args.pr, diff, body, site, args.sandbox)
+        verdict = check(args.base, args.pr, diff, body, site, args.sandbox, title=os.environ.get("PR_TITLE"))
         code = 0
     except Rejected as error:
         verdict, code = {"verdict": "rejected", "reason": str(error)}, 1

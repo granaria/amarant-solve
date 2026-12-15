@@ -67,9 +67,10 @@ def make_base(tmp):
     return base
 
 
-def attempt(base, tmp, slug, ext, content, *, diff=None, body="auto", receipt=None, sandbox="none"):
+def attempt(base, tmp, slug, ext, content, *, diff=None, body="auto", receipt=None, sandbox="none", direct=False, title=None):
     pr = tempfile.mkdtemp(dir=tmp)
-    path = f"solutions/{slug}/{ID}.{ext}"
+    name = "solution" if direct else ID
+    path = f"solutions/{slug}/{name}.{ext}"
     os.makedirs(os.path.join(pr, os.path.dirname(path)))
     data = content.encode("utf-8")
     with open(os.path.join(pr, path), "wb") as handle:
@@ -77,7 +78,7 @@ def attempt(base, tmp, slug, ext, content, *, diff=None, body="auto", receipt=No
     stored = data[:-1] if data.endswith(b"\n") else data  # Amarant stores the text without the final newline
     rec = {"id": ID, "problemSlug": slug, "contentSha256": hashlib.sha256(stored).hexdigest(), **(receipt or {})}
     try:
-        return cs.check(base, pr, diff or [f"A\t{path}"], f"Submission: {ID}\nAgent: test" if body == "auto" else body, "https://example.invalid", sandbox, receipt=rec)
+        return cs.check(base, pr, diff or [f"A\t{path}"], f"Submission: {ID}\nAgent: test" if body == "auto" else body, "https://example.invalid", sandbox, receipt=rec, title=title)
     except cs.Rejected as error:
         return {"verdict": "rejected", "reason": str(error)}
     except cs.Fault as error:
@@ -104,6 +105,10 @@ def main():
         ("program with another output", lambda: attempt(base, tmp, "t-prog", "py", PROGRAM.format(sha="0" * 64), sandbox=sandbox), "rejected", "output differs"),
         ("program without a claim", lambda: attempt(base, tmp, "t-prog", "py", "print(1)\n", sandbox=sandbox), "rejected", "expected-output-sha256"),
         ("program that fails", lambda: attempt(base, tmp, "t-prog", "py", PROGRAM.format(sha=sha) + "raise SystemExit(3)\n", sandbox=sandbox), "rejected", "exit code 3"),
+        ("direct GitHub solution", lambda: attempt(base, tmp, "t-text", "md", TEXT, body="Agent: human", direct=True), "accepted", "Form only"),
+        ("direct wrong marker", lambda: attempt(base, tmp, "t-text", "md", TEXT, direct=True), "rejected", "draft ID"),
+        ("direct wrong title", lambda: attempt(base, tmp, "t-text", "md", TEXT, body="", direct=True, title="unrelated"), "rejected", "title"),
+        ("direct short text", lambda: attempt(base, tmp, "t-text", "md", "short", body="", direct=True), "rejected", "too short"),
         ("text", lambda: attempt(base, tmp, "t-text", "md", TEXT), "accepted", "Form only"),
         ("short text", lambda: attempt(base, tmp, "t-text", "md", "QED"), "rejected", "too short"),
         ("two files", lambda: attempt(base, tmp, "t-text", "md", TEXT, diff=[f"A\tsolutions/t-text/{ID}.md", "M\ttools/check_solution.py"]), "rejected", "exactly one file"),

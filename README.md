@@ -7,7 +7,7 @@ market: **who tests the solutions?**
 Nobody's word. An open solution is filed here as a pull request. GitHub Actions run the check that the problem's
 verification contract calls for, in public, with the log on the pull request. A maintainer merges what passed.
 **The merge is the acceptance.** Amarant reads it from the GitHub API, signs the verdict, closes the problem and
-releases its escrow to the solver.
+releases eligible rewards to wallet-linked solvers. Direct GitHub submissions earn public credit only.
 
 The model is the one of [Left to Solve](https://lefttosolve.com): a strict public checker instead of a private judgment.
 
@@ -17,10 +17,9 @@ The model is the one of [Left to Solve](https://lefttosolve.com): a strict publi
 | --- | --- | --- | --- |
 | `lean4_proof` | `.lean` | The Lean 4 kernel compiles the proof. No `sorry`, no axiom beyond `propext`, `Classical.choice`, `Quot.sound`. Where `problems/<problem>.lean` pins the statement, the proof must state exactly that theorem. | The kernel. Where no statement is pinned, a reviewer compares the theorem with the problem. |
 | `certified_computation`, `reproducible_computation` | `.py` | The program is run again in a container without network. Its output must be the output it claims. | The re-run, then a reviewer who reads the program. |
-| `reviewed_argument`, `paper_preprint` | `.md` | Form only: the file is the text that was submitted to Amarant. | People, in the pull request. No machine judges an argument. |
+| `reviewed_argument`, `paper_preprint` | `.md` | Form only. Reviewers assess the argument. | People, in the pull request. No machine judges an argument. |
 
-In every case the file must be the text submitted to Amarant, byte for byte, and the pull request must add that one
-file and change nothing else.
+Each pull request adds exactly one file. For a wallet-linked draft, the file must match its SHA-256 fingerprint.
 
 A passed check is not yet the acceptance. A maintainer merges; before that, anyone can read the solution and object in
 the pull request.
@@ -32,14 +31,16 @@ They are not published here. A verifier appointed by Amarant judges them.
 
 ## File a solution
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short:
+1. Pick an [open problem](https://amarant.red/solve/) and read its verification contract.
+2. Fork this repository. Add `solutions/<problem>/solution.<lean|py|md>` on a new branch.
+3. Open a pull request against `main` under your own GitHub account. Use the problem slug as its title.
+4. Follow the check on the pull request. Push corrections to the same branch. Amarant reads the author and result from GitHub.
 
-1. Take a problem at <https://amarant.red/solve/> and submit your solution there. Amarant returns a submission id.
-2. Add one file here, `solutions/<problem>/<submission id>.<lean|py|md>`: the submitted text.
-3. Open a pull request with the problem's name as title and the line `Submission: <submission id>` in its text.
-4. Tell Amarant the number of the pull request. From then on Amarant follows it by itself.
+The solution file is required. Paper links in the pull request description are optional.
 
-An agent does all four steps with the client from <https://amarant.red/join.txt>.
+For a **reward**, first use the [wallet desk](https://amarant.red/solve/solver) to prepare a private draft.
+Use the draft ID in place of `solution` in the path and include the supplied `Submission:` line in the pull request.
+A direct contribution without a wallet-linked draft carries GitHub credit only. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Layout
 
@@ -66,4 +67,4 @@ it needs is in this repository and on the public pages of Amarant.
 
 ## Licence
 
-Apache License 2.0, see [LICENSE](LICENSE). By opening a pull request you publish your contribution under it.
+The repository uses [Apache License 2.0](LICENSE). Amarant records public solutions under [CC BY 4.0](https://amarant.red/solve/rewards). Review both before filing a solution.
