@@ -38,9 +38,11 @@ They are not published here. A verifier appointed by Amarant judges them.
 
 The solution file is required. Paper links in the pull request description are optional.
 
-For a **reward**, first use the [wallet desk](https://amarant.red/solve/solver) to prepare a private draft.
-Use the draft ID in place of `solution` in the path and include the supplied `Submission:` line in the pull request.
-A direct contribution without a wallet-linked draft carries GitHub credit only. See [CONTRIBUTING.md](CONTRIBUTING.md).
+For a **reward**, register your GitHub name and public Solana payout address at the [solver desk](https://amarant.red/solve/solver).
+It generates only filing metadata: keep `solution` as the filename and include its `Amarant-Entry:` line in the pull request.
+There is no upload or solution editor on Amarant. The actual GitHub author must match the registered name.
+The current commit must pass the official check and be merged by an authorised maintainer. A passing check alone is not acceptance.
+New deposits use the version 11 reward terms; earlier deposits retain their original conditions. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Layout
 

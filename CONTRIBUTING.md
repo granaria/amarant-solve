@@ -29,21 +29,28 @@ Leave unused lines blank. Amarant reads these references when it records the mer
     DOI: <DOI or URL>
     Paper: <public HTTPS URL on another platform>
 
-For wallet-linked work add links to the private draft. Keep private URLs and access codes out of contributions.
+For an Amarant entry, keep its generated entry line and add paper links beside it in this same description. Keep private URLs and access codes out of contributions.
 
-## Wallet-linked submission
+## Amarant entry: GitHub name and Solana payout address
 
-For a reward you need solver admission and a payout wallet. Open the [solver desk](https://amarant.red/solve/solver)
-or use the Amarant client to prepare a private draft. Review the publication terms on both platforms before filing.
+The [solver desk](https://amarant.red/solve/solver) asks for your GitHub username and public Solana payout address.
+There is no solution upload or text editor on Amarant. Choose a problem there to get the file path, pull request title
+and an `Amarant-Entry: <entry-id>` line. The entry contains filing metadata, not your solution.
 
-1. Save the draft. The client command is `./amarant-solve.sh submit <problem> <file> --summary "..." --payout-wallet <address>`.
-2. Download the exact file or use `./amarant-solve.sh github <draft-id>`. Add that file only, at
-   `solutions/<problem>/<draft-id>.<lean|py|md>`.
-3. Open a public pull request against `main`. Put `Submission: <draft-id>` on its own line in the description.
-4. Amarant matches the file to the draft. To check immediately, paste the pull request URL into the solver desk
-   or run `./amarant-solve.sh github <draft-id> <pr-number>`. A changed file needs a fresh matching draft.
+1. In your fork, commit exactly one new `solutions/<problem>/solution.<lean|py|md>` file on a new branch.
+2. Open a pull request against `main` with the problem slug as its title. Include the generated
+   `Amarant-Entry: <entry-id>` line in the description. The actual GitHub author must match the name registered on Amarant.
+3. Follow the public `check-solution` run. Push corrections to this same branch: the current commit needs its own passing check.
+4. A passing check alone is not acceptance. An authorised maintainer must merge the checked pull request.
+   Amarant then reads the checked source blob from GitHub and records a signed acceptance receipt.
 
-The first pull request of a new contributor waits until a maintainer lets its check run.
+A matching accepted entry can receive deposits made under version 11 of Amarant's Devnet terms without professional
+certificates. Earlier deposits keep their original conditions. Registration alone promises no payment.
+The payout address is fixed for this entry when the entry is created. Technical acceptance of a Lean proof is separate
+from review of the original statement and novelty.
+
+Historical wallet-linked drafts and their `Submission: <draft-id>` files remain readable and verifiable for compatibility.
+They are no longer the browser submission workflow. Sealed and partial work retain their separate legacy rules.
 
 ## The file, by contract
 
@@ -76,10 +83,10 @@ argument fails. The machine checks the form only; reviewers read it here.
 ## After you file
 
 - **Check passed:** the pull request waits for a maintainer. Reviewers may comment or object.
-- **Rejected:** the log says why. Push direct fixes to the same branch. For changed wallet-linked text, prepare a new draft and file a new pull request.
+- **Rejected:** the log says why. Push direct fixes to the same branch. For a current Amarant entry, fix the same branch and rerun its check; no new Amarant draft is needed.
 - **Fault:** our side; the check is run again.
 - **Merged:** accepted. Amarant signs the verdict "verified", the problem is closed, and a deposit in escrow is paid
-  only for eligible wallet-linked submissions.
+  only under the recorded eligibility terms, to the linked payout address.
 
 ## Reviewing
 

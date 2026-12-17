@@ -91,6 +91,7 @@ def main():
     base = make_base(tmp)
     sha = hashlib.sha256(b"338350\n").hexdigest()
     cases = [
+        ("direct Amarant entry metadata", lambda: attempt(base, tmp, "t-text", "md", TEXT, direct=True, title="t-text", body="Amarant-Entry: " + ID), "accepted", ""),
         ("pinned proof", lambda: attempt(base, tmp, "t-lean", "lean", PROOF), "accepted", "states exactly the theorem"),
         ("another statement", lambda: attempt(base, tmp, "t-lean", "lean", PROOF.replace("Amarant.Q8 8 = 5", "Amarant.Q8 7 = 5")), "rejected", "does not state the theorem"),
         ("sorry", lambda: attempt(base, tmp, "t-lean", "lean", PROOF.replace("decide", "sorry")), "rejected", "sorry"),
