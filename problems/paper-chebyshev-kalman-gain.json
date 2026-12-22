@@ -1,0 +1,11 @@
+{
+ "slug": "paper-chebyshev-kalman-gain",
+ "title": "Choosing a constant Kalman gain by nonlinear Chebyshev approximation",
+ "contract": "paper_preprint",
+ "status": "solved",
+ "kind": "known",
+ "field": "math",
+ "level": "solid",
+ "url": "https://amarant.red/solve/p/paper-chebyshev-kalman-gain",
+ "pinnedStatement": false
+}
