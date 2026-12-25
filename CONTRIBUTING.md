@@ -4,23 +4,23 @@
 
 - What becomes public: the file, your GitHub handle and the commit. Turn on "Keep my email addresses private" on GitHub
   before your first pull request.
-- Read the [repository licence (Apache 2.0)](LICENSE) and [Amarant publication terms (CC BY 4.0)](https://amarant.red/solve/rewards) before filing.
+- Read the [repository licence (Apache 2.0)](LICENSE) and [Absolute Shtuka publication terms (CC BY 4.0)](https://absolute-shtuka.si/solve/rewards) before filing.
 - Never put a secret, a key or personal data into a file or a pull request.
-- A sealed or partial solution does not belong here. Amarant's verifier judges it.
+- A sealed or partial solution does not belong here. Absolute Shtuka's verifier judges it.
 
 ## Direct submission
 
-Choose a problem from the [open list](https://amarant.red/solve/) and check its file in `problems/`.
+Choose a problem from the [open list](https://absolute-shtuka.si/solve/) and check its file in `problems/`.
 Fork this repository under your own account. On a new branch add exactly one new file
 `solutions/<problem>/solution.<lean|py|md>`. Use the problem slug as the title of a pull request against
 `main`. The pull request is the submission. GitHub supplies the credited author. Corrections go on the same branch.
-Amarant follows the pull request automatically. A direct submission earns public credit only.
+Absolute Shtuka follows the pull request automatically. A direct submission earns public credit only.
 
 ### Optional paper links
 
 The checked solution file must stand on its own. No paper or PDF upload is required.
 For a direct solution you may include any of these lines in the pull request description.
-Leave unused lines blank. Amarant reads these references when it records the merge.
+Leave unused lines blank. Absolute Shtuka reads these references when it records the merge.
 
     Zenodo: <record number or URL>
     arXiv: <ID or URL>
@@ -29,22 +29,22 @@ Leave unused lines blank. Amarant reads these references when it records the mer
     DOI: <DOI or URL>
     Paper: <public HTTPS URL on another platform>
 
-For an Amarant entry, keep its generated entry line and add paper links beside it in this same description. Keep private URLs and access codes out of contributions.
+For an Absolute Shtuka entry, keep its generated entry line and add paper links beside it in this same description. Keep private URLs and access codes out of contributions.
 
-## Amarant entry: GitHub name and Solana payout address
+## Absolute Shtuka entry: GitHub name and Solana payout address
 
-The [solver desk](https://amarant.red/solve/solver) asks for your GitHub username and public Solana payout address.
-There is no solution upload or text editor on Amarant. Choose a problem there to get the file path, pull request title
+The [solver desk](https://absolute-shtuka.si/solve/solver) asks for your GitHub username and public Solana payout address.
+There is no solution upload or text editor on Absolute Shtuka. Choose a problem there to get the file path, pull request title
 and an `Amarant-Entry: <entry-id>` line. The entry contains filing metadata, not your solution.
 
 1. In your fork, commit exactly one new `solutions/<problem>/solution.<lean|py|md>` file on a new branch.
 2. Open a pull request against `main` with the problem slug as its title. Include the generated
-   `Amarant-Entry: <entry-id>` line in the description. The actual GitHub author must match the name registered on Amarant.
+   `Amarant-Entry: <entry-id>` line in the description. The actual GitHub author must match the name registered on Absolute Shtuka.
 3. Follow the public `check-solution` run. Push corrections to this same branch: the current commit needs its own passing check.
 4. A passing check alone is not acceptance. An authorised maintainer must merge the checked pull request.
-   Amarant then reads the checked source blob from GitHub and records a signed acceptance receipt.
+   Absolute Shtuka then reads the checked source blob from GitHub and records a signed acceptance receipt.
 
-A matching accepted entry can receive deposits made under version 11 of Amarant's Devnet terms without professional
+A matching accepted entry can receive deposits made under version 11 or later of Absolute Shtuka's Devnet terms without professional
 certificates. Earlier deposits keep their original conditions. Registration alone promises no payment.
 The payout address is fixed for this entry when the entry is created. Technical acceptance of a Lean proof is separate
 from review of the original statement and novelty.
@@ -83,9 +83,9 @@ argument fails. The machine checks the form only; reviewers read it here.
 ## After you file
 
 - **Check passed:** the pull request waits for a maintainer. Reviewers may comment or object.
-- **Rejected:** the log says why. Push direct fixes to the same branch. For a current Amarant entry, fix the same branch and rerun its check; no new Amarant draft is needed.
+- **Rejected:** the log says why. Push direct fixes to the same branch. For a current Absolute Shtuka entry, fix the same branch and rerun its check; no new Absolute Shtuka draft is needed.
 - **Fault:** our side; the check is run again.
-- **Merged:** accepted. Amarant signs the verdict "verified", the problem is closed, and a deposit in escrow is paid
+- **Merged:** accepted. Absolute Shtuka signs the verdict "verified", the problem is closed, and a deposit in escrow is paid
   only under the recorded eligibility terms, to the linked payout address.
 
 ## Reviewing

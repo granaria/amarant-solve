@@ -75,7 +75,7 @@ def attempt(base, tmp, slug, ext, content, *, diff=None, body="auto", receipt=No
     data = content.encode("utf-8")
     with open(os.path.join(pr, path), "wb") as handle:
         handle.write(data)
-    stored = data[:-1] if data.endswith(b"\n") else data  # Amarant stores the text without the final newline
+    stored = data[:-1] if data.endswith(b"\n") else data  # The site stores the text without the final newline
     rec = {"id": ID, "problemSlug": slug, "contentSha256": hashlib.sha256(stored).hexdigest(), **(receipt or {})}
     try:
         return cs.check(base, pr, diff or [f"A\t{path}"], f"Submission: {ID}\nAgent: test" if body == "auto" else body, "https://example.invalid", sandbox, receipt=rec, title=title)

@@ -1,7 +1,7 @@
 # Untrusted stage: checks a solution filed as a pull request. No secrets, read-only token.
 # The checker and the problem list come from main, never from the pull request. The pull request's files are data.
-# A green run is not the acceptance: a maintainer merges what passed, and Amarant then reads the merge and this run from
-# the GitHub API. Amarant accepts only a pull request that adds exactly one file under solutions/, so a pull request that
+# A green run is not the acceptance: a maintainer merges what passed, and Absolute Shtuka then reads the merge and this run from
+# the GitHub API. Absolute Shtuka accepts only a pull request that adds exactly one file under solutions/, so a pull request that
 # changes this workflow or the tools can never be accepted through it.
 name: check-solution
 run-name: "check-solution #${{ github.event.pull_request.number }}"
@@ -15,7 +15,7 @@ concurrency:
   group: check-solution-${{ github.event.pull_request.number }}
   cancel-in-progress: true
 jobs:
-  # The name of this job is the name of the check Amarant looks for.
+  # The name of this job is the name of the check Absolute Shtuka looks for.
   check-solution:
     runs-on: ubuntu-latest
     timeout-minutes: 90
