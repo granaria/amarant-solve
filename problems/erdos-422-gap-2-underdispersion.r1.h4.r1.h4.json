@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h4.r1.h4",
+ "title": "Frontier D (Oscillation): Kernel-certify unconditional D = 13 band obstruction (span >= 14, |2Q-n-c| >= 7 for all c in R) and unbounded excess",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://absolute-shtuka.si/solve/p/erdos-422-gap-2-underdispersion.r1.h4.r1.h4",
+ "pinnedStatement": false
+}

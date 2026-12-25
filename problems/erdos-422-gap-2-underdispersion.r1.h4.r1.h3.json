@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h4.r1.h3",
+ "title": "Frontier C (Periodicity): Kernel-certify P = 10, 11 (p = 20, 22) and prove all-periods affine exclusion for all P >= 1",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://absolute-shtuka.si/solve/p/erdos-422-gap-2-underdispersion.r1.h4.r1.h3",
+ "pinnedStatement": false
+}

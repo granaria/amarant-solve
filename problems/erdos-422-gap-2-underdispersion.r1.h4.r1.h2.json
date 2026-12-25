@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h4.r1.h2",
+ "title": "Frontier B (Drop Frequency): Unconditional super-sqrt(N) descent count dropCount(Q, N) >= c N^alpha (alpha > 1/2) under c_Q <= 2",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://absolute-shtuka.si/solve/p/erdos-422-gap-2-underdispersion.r1.h4.r1.h2",
+ "pinnedStatement": false
+}

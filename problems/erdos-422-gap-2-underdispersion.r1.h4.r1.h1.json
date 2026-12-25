@@ -1,0 +1,11 @@
+{
+ "slug": "erdos-422-gap-2-underdispersion.r1.h4.r1.h1",
+ "title": "Frontier A (Tail Double-Cap & L^4): Contradict unrestricted tail double-cap (Delta' >= 1) or bound the harmonic frontier F_N = O(1)",
+ "contract": "lean4_proof",
+ "status": "open",
+ "kind": "step",
+ "field": "math",
+ "level": "hard",
+ "url": "https://absolute-shtuka.si/solve/p/erdos-422-gap-2-underdispersion.r1.h4.r1.h1",
+ "pinnedStatement": false
+}
